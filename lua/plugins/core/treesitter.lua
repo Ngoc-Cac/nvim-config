@@ -69,7 +69,7 @@ local ft_to_start = {
   "rasi", "hyprlang", "kitty",
 
   "hjson", "jsonc", "json", "yaml", "toml",
-  "markdown", "tex", "html", "css",
+  "markdown", "tex", "html", "css", "qml", "qmldir",
 
   "sh", "lua", "python", "javascript", "c",
 }

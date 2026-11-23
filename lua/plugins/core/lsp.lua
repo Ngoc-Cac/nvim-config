@@ -38,7 +38,7 @@ local lsp_servers = {
   "jsonls", "yamlls", "tombi", "cssls",
   "markdown_oxide", "html",
 
-  "bashls", "lua_ls", "ts_ls", "texlab",
+  "shuck", "lua_ls", "ts_ls", "texlab",
   "basedpyright",  -- NOTE: pyrightconfig.json will override ls conf
 }
 return {
@@ -66,6 +66,15 @@ return {
       for _, server in ipairs(lsp_servers) do
         vim.lsp.config(server, lsp_capabilities)
       end
+
+      local qmlls_capabilities = vim.tbl_extend(
+        "force",
+        lsp_capabilities,
+        -- on Arch, this is symlinked as qmlls6 for some reason
+        { cmd = { vim.fn.executable('qmlls6') == 1 and 'qmlls6' or 'qmlls' } }
+      )
+      vim.lsp.config("qmlls", qmlls_capabilities)
+      vim.lsp.enable("qmlls")
 
       require("mason-lspconfig").setup(opts)
     end
