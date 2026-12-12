@@ -39,6 +39,7 @@ vim.opt.packpath:prepend(vim.fn.stdpath("data") .. "/site")
 local packages = {
   ["packages.auto-session"] = not_vscode,
   ["packages.git"] = not_vscode,
+  ["packages.core.treesitter"] = not_vscode,
   ["colorschemes.jellybeans"] = true,
   -- ["colorschemes.monokai"] = true,
 }

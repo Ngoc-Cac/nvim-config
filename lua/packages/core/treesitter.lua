@@ -1,3 +1,8 @@
+vim.pack.add({
+  _G.gh("nvim-treesitter/nvim-treesitter"),
+  { src = _G.gh("nvim-treesitter/nvim-treesitter-textobjects"), version = "main" },
+}, { load = true })  -- Source Treesitter's startup scripts while Lazy owns startup.
+
 local function bind_textobj_keymaps()
   local select = require("nvim-treesitter-textobjects.select").select_textobject
   local keyset = function(lhs, textobj, desc)
@@ -48,20 +53,6 @@ local function bind_move_keys()
   keyset("[C", "@class.outer", move.goto_previous_end, "Previous class end")
 end
 
-local parsers = {
-  "bash", "c", "comment", "css", "dockerfile", "ssh_config",
-
-  "git_config", "git_rebase", "gitattributes", "gitignore", "gitcommit",
-
-  "hjson",  -- includes extended syntax like //
-  "html", "javascript", "jsdoc",
-
-  "rasi", "hyprlang", "kitty", -- for kitty.conf
-
-  "latex", "lua", "luadoc", "luap",  -- for the regex pattern
-  "markdown", "python", "readline", "regex",
-  "requirements", "toml", "vimdoc", "yaml"
-}
 local ft_to_start = {
   "gitconfig", "gitrebase", "gitattributes", "gitcommit", "gitignore",
 
@@ -74,38 +65,15 @@ local ft_to_start = {
   "sh", "lua", "python", "javascript", "c",
 }
 
-return {
-  {
-    'nvim-treesitter/nvim-treesitter',
-    -- build = ':TSUpdate',
-    dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
-    event = { "BufReadPost", "BufNewFile" },
-    cmd = { "TSInstall", "TSUpdate", "TSUninstall", "TSLog" },
-    opts = {},
-    config = function()
-      -- enable syntax highlighting with treesitter
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = ft_to_start,
-        group = vim.api.nvim_create_augroup(
-          "TreesitterAutoStart",
-          { clear = true }
-        ),
-        callback = function() vim.treesitter.start() end,
-      })
-    end
-  },
-  {
-    "nvim-treesitter/nvim-treesitter-textobjects",
-    branch = "main",
-    lazy = true,
-    opts = {
-      select = { lookahead = true },
-      move = { enable = true }
-    },
-    config = function(_, opts)
-      require("nvim-treesitter-textobjects").setup(opts)
-      bind_textobj_keymaps()
-      bind_move_keys()
-    end
-  }
-}
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("TreesitterAutoStart", { clear = true }),
+  pattern = ft_to_start,
+  callback = function(event) vim.treesitter.start(event.buf) end,
+})
+
+require("nvim-treesitter-textobjects").setup({
+  select = { lookahead = true },
+  move = { enable = true }
+})
+bind_textobj_keymaps()
+bind_move_keys()
