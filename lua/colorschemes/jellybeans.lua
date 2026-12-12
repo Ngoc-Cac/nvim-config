@@ -1,3 +1,5 @@
+vim.pack.add({ _G.gh("wtfox/jellybeans.nvim") })
+
 local main_bg = "#251c18"
 -- local main_bg = "#1a1513"
 -- local main_bg = "#2b2522"
@@ -42,15 +44,8 @@ local function config_hl_group(hl, c)
   hl["@lsp.type.namespace.python"] = { fg = "#cd2d49" }
 end
 
-return {
-  "wtfox/jellybeans.nvim",
-  lazy = false,
-  priority = 1000,
-	---@module "jellybeans"
-  ---@type jellybeans.Config 
-  opts = {
-    flat_ui = false,
-    on_colors = function(c) c.background = main_bg end,
-    on_highlights = config_hl_group
-  },
-}
+require("jellybeans").setup({
+  flat_ui = false,
+  on_colors = function(c) c.background = main_bg end,
+  on_highlights = config_hl_group
+})

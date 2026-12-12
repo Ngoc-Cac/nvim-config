@@ -1,3 +1,7 @@
+_G.keyset = vim.keymap.set
+_G.gh = function(x) return 'https://github.com/' .. x end
+_G.cb = function(x) return 'https://codeberg.org/' .. x end
+
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 

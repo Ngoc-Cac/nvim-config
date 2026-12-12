@@ -22,7 +22,6 @@ local not_vscode = not vim.g.vscode
 require("lazy").setup({
   profiling = { loader = true },
   spec = {
-    { import = "colorschemes" },
     { import = "plugins", cond = not_vscode },
     { import = "plugins.core", cond = not_vscode },
     { import = "plugins.ui", cond = not_vscode },
@@ -35,6 +34,16 @@ vim.keymap.set(
   "n", "<leader>l", ":Lazy<CR>",
   { desc = "Open the lazy.nvim menu" }
 )
+
+vim.opt.packpath:prepend(vim.fn.stdpath("data") .. "/site")
+local packages = {
+  ["packages.auto-session"] = not_vscode,
+  ["colorschemes.jellybeans"] = true,
+  -- ["colorschemes.monokai"] = true,
+}
+for name, should_load in pairs(packages) do
+  if should_load then require(name) end
+end
 
 -- vim.cmd.colorscheme("monokai-pro")
 vim.cmd.colorscheme("jellybeans")

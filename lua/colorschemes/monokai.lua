@@ -1,3 +1,5 @@
+vim.pack.add({ _G.gh("loctvl842/monokai-pro.nvim") })
+
 local function override_hl_grp(c)
   return {
     PythonModule = { fg = "#cd2d49" },  -- lsp overrides the token
@@ -25,21 +27,16 @@ local function override_hl_grp(c)
   }
 end
 
-return {
-  "loctvl842/monokai-pro.nvim",
-  lazy = false,
-  priority = 1000,
-  opts = {
-    filter = "Spectrum",
-    styles = {
-      keyword = false,
-      parameter = false,
-    },
-    disabled_plugins = {
-      "hrsh7th/nvim-cmp", "SmiteshP/nvim-navic",
-      "neoclide/coc.nvim", "nvim-mini/mini.nvim",
-      "nvimdev/dashboard-nvim"
-    },
-    override = override_hl_grp
+require("monokai-pro").setup({
+  filter = "Spectrum",
+  styles = {
+    keyword = false,
+    parameter = false,
   },
-}
+  disabled_plugins = {
+    "hrsh7th/nvim-cmp", "SmiteshP/nvim-navic",
+    "neoclide/coc.nvim", "nvim-mini/mini.nvim",
+    "nvimdev/dashboard-nvim"
+  },
+  override = override_hl_grp
+})

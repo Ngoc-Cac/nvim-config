@@ -1,9 +1,21 @@
 {
   "plugins": {
+    "auto-session": {
+      "rev": "02a5588f677970a9bc784115c62bef9e5855499b",
+      "src": "https://github.com/rmagatti/auto-session"
+    },
+    "jellybeans.nvim": {
+      "rev": "e732023eed419be0efb0bf47569cc12e7cdda6a1",
+      "src": "https://github.com/wtfox/jellybeans.nvim"
+    },
     "lazy.nvim": {
       "rev": "85c7ff3711b730b4030d03144f6db6375044ae82",
       "src": "https://github.com/folke/lazy.nvim",
       "version": "'stable'"
+    },
+    "monokai-pro.nvim": {
+      "rev": "a68e38b8e55d69a215d0f02598900a79c356da9d",
+      "src": "https://github.com/loctvl842/monokai-pro.nvim"
     }
   }
 }
