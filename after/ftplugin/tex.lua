@@ -1,3 +1,5 @@
+vim.opt_local.textwidth = 80
+
 -- NOTE: this doesn't mess with lazy-loading only because the `FileType` event
 -- fires last. We load treesitter on `BufReadPost` and `BufNewFile`
 

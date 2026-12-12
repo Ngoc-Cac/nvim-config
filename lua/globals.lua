@@ -32,3 +32,8 @@ elseif vim.env.SSH_TTY then
     paste = { ["+"] = get_clipboard, ["*"] = get_clipboard },
   }
 end
+
+-- netrw stuff
+vim.g.netrw_banner = 0  -- I to toggle banner
+vim.g.netrw_liststyle = 3  -- i switches to other mode
+vim.g.netrw_winsize = 30
