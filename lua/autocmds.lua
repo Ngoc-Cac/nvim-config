@@ -4,7 +4,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   group = "UtilAutoCmd",
   desc = "Highlight the yanked text briefly",
   callback = function()
-    vim.hl.on_yank({ higroup = "HighlightYank", timeout = 300 })
+    vim.hl.hl_op({ higroup = "HighlightYank", timeout = 300 })
   end
 })
 

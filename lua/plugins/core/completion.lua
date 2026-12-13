@@ -56,5 +56,5 @@ return {
     event = { "InsertEnter", }, -- add "CmdwinEnter" if cmdline completion is enabled
     opts = blink_opts,
     opts_extend = { "sources.default" }
-  }
+  },
 }

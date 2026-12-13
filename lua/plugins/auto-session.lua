@@ -23,7 +23,7 @@ return {
       previewer = "summary"
     }
 	},
-  config = function(opts)
+  config = function(_, opts)
     require("auto-session").setup(opts)
     vim.api.nvim_create_autocmd("VimEnter", {
       group = "UtilAutoCmd",
@@ -33,13 +33,12 @@ return {
         local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
         local is_blank_buf = bufname == "" and #lines == 1 and lines[1] == ""
 
-        if
-          vim.fn.argc() ~= 0 or
+        if vim.fn.argc() ~= 0 or
           not is_blank_buf or
           #vim.api.nvim_list_wins() > 1 or
           vim.uv.guess_handle(0) == "pipe"
-          then
-            return
+        then
+          return
         end
 
         vim.schedule(function() vim.cmd("AutoSession search") end)

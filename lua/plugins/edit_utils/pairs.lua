@@ -97,7 +97,7 @@ return {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
     opts = {},
-    config = function(opts)
+    config = function(_, opts)
       local npairs = require("nvim-autopairs")
       local Rule = require("nvim-autopairs.rule")
       local cond = require("nvim-autopairs.conds")

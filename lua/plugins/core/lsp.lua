@@ -61,7 +61,7 @@ return {
       ensure_installed = lsp_servers,
       automatic_enable = lsp_servers,
     },
-    config = function(opts)
+    config = function(_, opts)
       vim.lsp.inlay_hint.enable(true)
       for _, server in ipairs(lsp_servers) do
         vim.lsp.config(server, lsp_capabilities)
