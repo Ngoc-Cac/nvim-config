@@ -14,8 +14,8 @@ return {
     auto_save = true,
     auto_restore = false,
     auto_restore_last_session = false,
-    bypass_save_filetypes = { "terminal", "netrw", "fugitive", "oil" },
-    close_filetypes_on_save = { "checkhealth", "terminal", "netrw", "fugitive", "oil" },
+    bypass_save_filetypes = { "terminal", "fugitive", "oil" },
+    close_filetypes_on_save = { "checkhealth", "terminal", "fugitive", "oil" },
     session_lens = {
       picker = "telescope",
       load_on_setup = false,  -- don't load telescope automatically on startup
