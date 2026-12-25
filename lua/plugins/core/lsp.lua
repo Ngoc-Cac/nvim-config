@@ -39,7 +39,7 @@ local lsp_servers = {
   "markdown_oxide", "html",
 
   "shuck", "lua_ls", "ts_ls", "texlab",
-  "basedpyright",  -- NOTE: pyrightconfig.json will override ls conf
+  "ruff", "basedpyright",  -- NOTE: pyrightconfig.json will override ls conf
 }
 return {
   -- progress report for lsps
